@@ -47,6 +47,7 @@ Currently the following errors are reported:
 | [PT029] | set the expected warning in pytest.warns() |
 | [PT030] | pytest.warns({warning}) is too broad, set the match parameter or use a more specific warning <br> (configurable by `pytest-warns-require-match-for`) |
 | [PT031] | pytest.warns() block should contain a single simple statement |
+| [PT032] | fixture '{name}' has a 'test_' prefix, rename it |
 
 ## Installation and usage
 
@@ -308,3 +309,4 @@ MIT
 [PT029]: /docs/rules/PT029.md
 [PT030]: /docs/rules/PT030.md
 [PT031]: /docs/rules/PT031.md
+[PT032]: /docs/rules/PT032.md

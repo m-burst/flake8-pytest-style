@@ -173,3 +173,8 @@ class WarnsTooBroad(Error):
 class WarnsWithMultipleStatements(Error):
     code = "PT031"
     message = "pytest.warns() block should contain a single simple statement"
+
+
+class FixtureNamedLikeTest(Error):
+    code = "PT032"
+    message = "fixture '{name}' has a 'test_' prefix, rename it"

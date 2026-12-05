@@ -9,6 +9,7 @@ from flake8_pytest_style.errors import (
     ErroneousUseFixturesOnFixture,
     ExtraneousScopeFunction,
     FixtureFinalizerCallback,
+    FixtureNamedLikeTest,
     FixturePositionalArgs,
     IncorrectFixtureNameUnderscore,
     IncorrectFixtureParenthesesStyle,
@@ -25,6 +26,7 @@ from flake8_pytest_style.utils import (
     get_qualname,
     is_abstract_method,
     is_pytest_yield_fixture,
+    is_test_function,
     walk_without_nested_functions,
 )
 
@@ -150,6 +152,11 @@ class FixturesVisitor(Visitor[Config]):
                 self.error_from_node(ErroneousUseFixturesOnFixture, mark)
                 reported_errors.add(ErroneousUseFixturesOnFixture)
 
+    def _check_fixture_name(self, node: AnyFunctionDef) -> None:
+        """Checks for PT032."""
+        if is_test_function(node):
+            self.error_from_node(FixtureNamedLikeTest, node, name=node.name)
+
     def visit_FunctionDef(self, node: AnyFunctionDef) -> None:
         fixture_decorator = get_fixture_decorator(node)
         if fixture_decorator:
@@ -158,6 +165,7 @@ class FixturesVisitor(Visitor[Config]):
             self._check_fixture_returns(node)
             self._check_fixture_addfinalizer(node)
             self._check_fixture_marks(node)
+            self._check_fixture_name(node)
 
         self.generic_visit(node)
 
