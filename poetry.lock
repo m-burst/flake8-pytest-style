@@ -1079,14 +1079,14 @@ testing = ["process-tests", "pytest-xdist", "virtualenv"]
 
 [[package]]
 name = "pytest-deadfixtures"
-version = "4.0.0"
+version = "4.0.1"
 description = "A simple plugin to list unused fixtures in pytest"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "pytest_deadfixtures-4.0.0-py3-none-any.whl", hash = "sha256:4d00d80ac5dae8a2c707e915f68c10e0121acc7c2f001844f394e7dc94db533c"},
-    {file = "pytest_deadfixtures-4.0.0.tar.gz", hash = "sha256:0ea8cb729774b91332eecdfd85508d3d5562a4ecc762b668f422c9f7c6d0802d"},
+    {file = "pytest_deadfixtures-4.0.1-py3-none-any.whl", hash = "sha256:7dac1a0d4ea2afae2eddffe840bd91021e3b7add8eacb5c2a00cf6e61814ed9f"},
+    {file = "pytest_deadfixtures-4.0.1.tar.gz", hash = "sha256:d7fb08efae2d51c03d188e5da318f9aaff1d4763b3f41589f32dbdd6e1d3ce52"},
 ]
 
 [package.dependencies]
