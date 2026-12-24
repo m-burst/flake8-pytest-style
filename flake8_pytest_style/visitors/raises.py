@@ -65,6 +65,8 @@ class RaisesVisitor(Visitor[Config]):
         if is_raises_call(node):
             self._check_raises_call(node)
 
+        self.generic_visit(node)
+
     def visit_With(self, node: ast.With) -> None:
         if is_raises_with(node):
             self._check_raises_with(node)

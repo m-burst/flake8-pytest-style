@@ -30,6 +30,25 @@ def test_ok_different_error_from_config():
     assert_not_error(WarnsVisitor, code, config=DEFAULT_CONFIG)
 
 
+def test_warns_in_parametrize():
+    code = """
+        @pytest.mark.parametrize("expectation", [
+            pytest.param(pytest.warns(UserWarning), id="broad"),
+            pytest.param(pytest.warns(UserWarning, match="old"), id="specific"),
+        ])
+        def test_something(expectation):
+            with expectation:
+                do_something()
+    """
+    assert_error(
+        WarnsVisitor,
+        code,
+        WarnsTooBroad,
+        config=DEFAULT_CONFIG,
+        warning="UserWarning",
+    )
+
+
 @pytest.mark.parametrize("warning", ["Warning", "UserWarning"])
 def test_error_no_argument_given(warning):
     code = f"""

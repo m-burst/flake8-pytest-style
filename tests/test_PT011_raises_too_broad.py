@@ -28,6 +28,25 @@ def test_ok_different_error_from_config():
     assert_not_error(RaisesVisitor, code, config=DEFAULT_CONFIG)
 
 
+def test_raises_in_parametrize():
+    code = """
+        @pytest.mark.parametrize("expectation", [
+            pytest.param(pytest.raises(ValueError), id="broad"),
+            pytest.param(pytest.raises(ValueError, match="missing"), id="specific"),
+        ])
+        def test_something(expectation):
+            with expectation:
+                do_something()
+    """
+    assert_error(
+        RaisesVisitor,
+        code,
+        RaisesTooBroad,
+        config=DEFAULT_CONFIG,
+        exception="ValueError",
+    )
+
+
 @pytest.mark.parametrize("exception", ["ValueError", "socket.error"])
 def test_error_no_argument_given(exception):
     code = f"""
