@@ -15,12 +15,16 @@ parametrize_code_template = pytest.mark.parametrize(
         "module_mocker.patch('module.name', {})",
         "mocker.patch.object(obj, 'attr', {})",
         "module_mocker.patch.object(obj, 'attr', {})",
+        "mocker.patch.context_manager(obj, 'attr', {})",
+        "session_mocker.patch.context_manager(obj, 'attr', {})",
     ],
     ids=(
         "mocker.patch",
         "module_mocker.patch",
         "mocker.patch.object",
         "module_mocker.patch.object",
+        "mocker.patch.context_manager",
+        "session_mocker.patch.context_manager",
     ),
 )
 
@@ -56,3 +60,13 @@ def test_ok(code_template, patch_with):
 def test_error(code_template, patch_with):
     code = code_template.format(patch_with)
     assert_error(PatchVisitor, code, PatchWithLambda)
+
+
+def test_context_manager_keyword_new():
+    code = "mocker.patch.context_manager(obj, 'attr', new=lambda: None)"
+    assert_error(PatchVisitor, code, PatchWithLambda)
+
+
+def test_context_manager_is_specific_to_pytest_mock():
+    code = "mock.patch.context_manager(obj, 'attr', lambda: None)"
+    assert_not_error(PatchVisitor, code)

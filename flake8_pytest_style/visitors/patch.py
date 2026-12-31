@@ -10,19 +10,21 @@ from flake8_pytest_style.utils import (
     get_simple_call_args,
 )
 
-_PATCH_NAMESPACES = (
+_MOCKER_FIXTURES = (
     "mocker",
     "class_mocker",
     "module_mocker",
     "package_mocker",
     "session_mocker",
-    "mock",
-    "unittest.mock",
 )
+_PATCH_NAMESPACES = (*_MOCKER_FIXTURES, "mock", "unittest.mock")
 _PATCH_NAMES = ("patch",) + tuple(
     f"{namespace}.patch" for namespace in _PATCH_NAMESPACES
 )
 _PATCH_OBJECT_NAMES = tuple(f"{name}.object" for name in _PATCH_NAMES)
+_PATCH_CONTEXT_MANAGER_NAMES = tuple(
+    f"{fixture}.patch.context_manager" for fixture in _MOCKER_FIXTURES
+)
 
 
 class PatchVisitor(Visitor[Config]):
@@ -50,10 +52,10 @@ class PatchVisitor(Visitor[Config]):
             self.error_from_node(PatchWithLambda, node)
 
     def visit_Call(self, node: ast.Call) -> None:
-        if get_qualname(node.func) in _PATCH_NAMES:
+        name = get_qualname(node.func)
+        if name in _PATCH_NAMES:
             # attributes are (target, new, ...)
             self._check_patch_call(node, 1)
-
-        if get_qualname(node.func) in _PATCH_OBJECT_NAMES:
+        elif name in _PATCH_OBJECT_NAMES or name in _PATCH_CONTEXT_MANAGER_NAMES:
             # attributes are (target, attribute, new, ...)
             self._check_patch_call(node, 2)
